@@ -59,7 +59,7 @@ A second layer keeps one row per span ID. That layer only cleans up in the backg
 full, and counts what it dropped. If a redaction function fails, the content is dropped and the app continues.
 
 **One project can never read another's data.** Every query goes through one function that requires a project ID, and
-ClickHouse row policies enforce it again. Tests try to break both.
+a ClickHouse row policy covering every database user enforces it again. Tests try to break both.
 
 **Deletion is real.** Revoke the key first so late retries can't bring data back, then delete, then check that
 nothing is left.

@@ -100,3 +100,26 @@ The "at 100x" parts are reasoning, not measurements. Nothing has been load teste
   keeps the wrong total permanently.
 - **At 100x:** `FINAL` gets slower as data grows, and the usual fix is a summary view. Because of the second trap, that
   view must be rebuilt from deduplicated data and not updated on every insert.
+
+### 10. Two layers keep projects apart
+
+- **Choice:** the project is part of the URL and is checked against the user's membership on every request. All trace
+  queries go through one function that needs that project ID. A ClickHouse row policy limits every query again.
+- **Alternatives:** filters in the code only; a separate database per project, which is stronger but heavy to run.
+- **Why:** one forgotten filter should not expose another customer's prompts.
+- **Response:** 404 for a trace in another project, identical to a trace that doesn't exist. The real reason is logged.
+- **Tested on ClickHouse 26.3.84.3** with the planned `spans` table and two projects:
+
+  | Check | Result |
+  |---|---|
+  | Project 1, filter forgotten | Sees project 1 only |
+  | Project 1, asks for project 2's trace ID | No rows |
+  | Project never set | Query refused |
+  | Another database user, not named in the policy | **Sees both projects** |
+  | Same user, once the policy covers everyone | Query refused until a project is set |
+  | SQL injection that changes the project setting | **Reads project 2** |
+
+- **Two traps:** the policy must cover every database user, not only the API's. And it protects against forgotten
+  filters, not against SQL injection, so all values are passed as query parameters and never joined into the SQL text.
+- **At 100x:** isolation still holds, but projects share one server, so one heavy project can slow the others. We would
+  add limits per project, then separate servers for the largest.
