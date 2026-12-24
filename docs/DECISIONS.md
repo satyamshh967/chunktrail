@@ -15,7 +15,13 @@ The "at 100x" parts are reasoning, not measurements. Nothing has been load teste
   repo, 67% of the text never reaches search, and a normal trace would not show it.
 - **At 100x:** one row per chunk per step grows much faster than one row per request. We would have to sample or
   shorten retention for chunk rows first.
-- **We change course if:** fewer than 2 of 10 public RAG projects lose a meaningful share of their text.
+- **We change course if** any of these happens:
+  1. Fewer than 2 of 10 public RAG projects lose a meaningful share of their text.
+  2. Fewer than 3 of 10 RAG developers we talk to have had this kind of problem recently.
+  3. On 100 hand-labelled failures, our labels are not clearly better than always guessing the most common cause. For
+     scale, in RAGEC's data that guess is right 42.7% of the time and their tool 57.8%.
+  4. Developers find the cause just as quickly in Langfuse.
+- **Fallback:** if the diagnosis works but nobody wants another tool, turn it into a plugin for Langfuse.
 
 ### 2. No queue between ingestion and ClickHouse
 

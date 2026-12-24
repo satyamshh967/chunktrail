@@ -146,7 +146,8 @@ touches one file.
 
 ### Phase 1 in order
 
-1. Test the angle: run the indexing check on 10 public RAG projects. Stop and talk if fewer than 2 are affected.
+1. Test the angle: run the indexing check on 10 public RAG projects, chosen by a rule fixed in advance. Stop and talk if
+   fewer than 2 are affected. Alongside it, talk to 10 RAG developers about the last wrong answer they had to debug.
 2. Repo setup: licence, linting, CI, compose file.
 3. Ingestion: accept OTLP, check the project key, validate, store.
 4. Python SDK: `init()`, redaction, metadata-only mode, evidence tracking.
@@ -180,4 +181,4 @@ The taste skill sets the direction. Emil Kowalski's skills handle motion and det
 
 ## Next
 
-Five interview questions about phase 0, one at a time. Phase 1 starts after that.
+Phase 0 finished on 2026-12-24. Phase 1 starts with the test of the angle, before any feature code.
