@@ -77,3 +77,26 @@ The "at 100x" parts are reasoning, not measurements. Nothing has been load teste
   containers read Windows files slowly.
 - **Design:** the taste skill sets the visual direction and Emil Kowalski's skills handle motion and detail. Using more
   design skills would mix styles.
+
+### 9. Remove duplicates when reading, not only when storing
+
+- **Choice:** every cost and count query uses `FINAL`, or takes one row per span first. As a second layer, the
+  deduplication window is switched on so ClickHouse ignores an identical retry.
+- **Alternatives:** trust background merges, or trust the deduplication window alone.
+- **Why:** merges happen at an unknown time, and the window only catches an exact repeat of the same batch.
+- **Tested on ClickHouse 26.3.84.3** with the planned `spans` table and a $10 batch inserted twice:
+
+  | Check | Result |
+  |---|---|
+  | Plain `SUM` after the retry | $20 |
+  | `SUM` with `FINAL` | $10 |
+  | One row per span, then `SUM` | $10 |
+  | Plain `SUM` after a merge | $10 |
+  | Hourly summary view, even after a merge | **$20** |
+  | Same deduplication token twice, default settings | **20 rows** |
+  | Same token twice, window switched on | 10 rows |
+
+- **Two traps:** the window is off by default for this kind of table. A summary view that adds up costs as data arrives
+  keeps the wrong total permanently.
+- **At 100x:** `FINAL` gets slower as data grows, and the usual fix is a summary view. Because of the second trap, that
+  view must be rebuilt from deduplicated data and not updated on every insert.
