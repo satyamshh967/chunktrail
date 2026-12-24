@@ -22,8 +22,11 @@ The "at 100x" parts are reasoning, not measurements. Nothing has been load teste
 - **Choice:** answer "accepted" only after ClickHouse has stored the data. If it can't, answer 503 and let the SDK retry.
 - **Alternatives:** Redis, NATS or Kafka in between. Langfuse stores raw events in S3 and queues references in Redis.
 - **Why:** accepted data is never waiting somewhere it can be lost, and there is one less service to run.
-- **Cost:** when ClickHouse is down for longer than the SDK's buffer can hold, new data is dropped and counted. A queue
-  would have kept it.
+- **Cost:** outages lose data sooner than we first assumed. With OpenTelemetry Python 1.44 defaults, a batch is given up
+  after about 7 seconds of retries (10-second limit). The buffer holds 2,048 spans and drops the oldest when full. So
+  almost everything from a 10-minute outage is lost. A queue would have kept it.
+- **To settle in phase 2:** choose the retry time and buffer size on purpose, then publish how long an outage we survive.
+  The same exporter does not retry a 429 reply, so project limits need care or they silently drop data.
 - **At 100x:** this breaks first. Requests stay open while they wait for storage, and short ClickHouse pauses turn
   into dropped data. That is the point to add a durable queue.
 
