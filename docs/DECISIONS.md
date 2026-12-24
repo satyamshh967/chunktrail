@@ -1,0 +1,76 @@
+# Decisions
+
+Each entry: the choice, the alternatives, why, and what would break at 100x the load.
+
+The "at 100x" parts are reasoning, not measurements. Nothing has been load tested yet.
+
+## Phase 0, agreed on 2026-12-24
+
+### 1. Follow the evidence, starting at indexing
+
+- **Choice:** show the step where the evidence for an answer was lost, from source document to final answer. Report
+  failures we can prove by counting as facts. Mark model-judged labels as estimates.
+- **Alternatives:** a general monitoring tool like Langfuse; "retrieval, context or model" labels made only by a model.
+- **Why:** the general tools are far ahead of us. RAGLog already labels stages, but only after indexing. In our own test
+  repo, 67% of the text never reaches search, and a normal trace would not show it.
+- **At 100x:** one row per chunk per step grows much faster than one row per request. We would have to sample or
+  shorten retention for chunk rows first.
+- **We change course if:** fewer than 2 of 10 public RAG projects lose a meaningful share of their text.
+
+### 2. No queue between ingestion and ClickHouse
+
+- **Choice:** answer "accepted" only after ClickHouse has stored the data. If it can't, answer 503 and let the SDK retry.
+- **Alternatives:** Redis, NATS or Kafka in between. Langfuse stores raw events in S3 and queues references in Redis.
+- **Why:** accepted data is never waiting somewhere it can be lost, and there is one less service to run.
+- **Cost:** when ClickHouse is down for longer than the SDK's buffer can hold, new data is dropped and counted. A queue
+  would have kept it.
+- **At 100x:** this breaks first. Requests stay open while they wait for storage, and short ClickHouse pauses turn
+  into dropped data. That is the point to add a durable queue.
+
+### 3. One Go program with separate roles
+
+- **Choice:** ingestion, dashboard API and background jobs are one program. Each role can also run alone.
+- **Alternatives:** three services from the start.
+- **Why:** one image to build, ship and debug.
+- **At 100x:** a heavy dashboard query could slow ingestion. We would run the roles separately, which needs a
+  settings change and not a rewrite.
+
+### 4. ClickHouse for traces, PostgreSQL for everything else
+
+- **Choice:** keep both databases.
+- **Alternatives:** PostgreSQL only, which would be enough for the first users.
+- **Why:** cost totals and text search read many large rows, and old days must be cheap to delete.
+- **Cost:** memory. ClickHouse recommends 32 GB and we will run it with far less, so it needs tuning and measuring.
+- **At 100x:** a single ClickHouse server is also a single point of failure. We would need replicas.
+
+### 5. Sort spans by project, hour, trace, span
+
+- **Choice:** `ORDER BY (project_id, toStartOfHour(start_time), trace_id, span_id)`.
+- **Alternatives:** project and trace first, which opens one trace faster but makes "last 24 hours" scan everything.
+- **Why:** lists, filters and cost charts all ask for one project over a time range. Opening a trace by ID uses an extra
+  index. ClickHouse can't change this order later without copying the table.
+- **At 100x:** opening an old trace by ID would check the index in every day of data. We would add a small table that
+  maps a trace ID to its time.
+
+### 6. Calculate cost on arrival
+
+- **Choice:** multiply tokens by price when a span arrives, and store which price was used.
+- **Alternatives:** a worker that updates rows later; calculating at read time.
+- **Why:** changing stored rows is slow in ClickHouse. An unknown price is shown as unknown, never as $0.
+- **At 100x:** this still works. Recalculating history after a price mistake becomes the slow part.
+
+### 7. Reuse OpenTelemetry instrumentation
+
+- **Choice:** use existing packages to capture model and database calls. We write only the evidence tracking.
+- **Alternatives:** our own wrappers for each provider.
+- **Why:** others already keep them up to date. It also lets people run ChunkTrail beside another tool.
+- **Risk:** the OpenTelemetry AI conventions are still marked "Development". Names are translated in one place.
+- **At 100x:** nothing changes on the server. In the app, the fixed buffer drops more, and we count it.
+
+### 8. Name, location and design
+
+- **Name:** ChunkTrail, package name `chunktrail`. `tracelens` was taken on PyPI and npm.
+- **Location:** `~/code/chunktrail` in WSL `Ubuntu-24.04`, not OneDrive, because syncing can interfere with Git and
+  containers read Windows files slowly.
+- **Design:** the taste skill sets the visual direction and Emil Kowalski's skills handle motion and detail. Using more
+  design skills would mix styles.
