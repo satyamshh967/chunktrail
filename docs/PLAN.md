@@ -181,4 +181,6 @@ The taste skill sets the direction. Emil Kowalski's skills handle motion and det
 
 ## Next
 
-Phase 0 finished on 2026-12-24. Phase 1 starts with the test of the angle, before any feature code.
+Phase 0 finished on 2026-12-24. The test of the angle ran the same day and **failed**: 0 of 10 public RAG projects lose
+text during indexing ([results](../research/index-audit/README.md)). Building is paused until a new direction is agreed.
+The rest of this plan still describes the original idea.

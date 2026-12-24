@@ -22,6 +22,8 @@ The "at 100x" parts are reasoning, not measurements. Nothing has been load teste
      scale, in RAGEC's data that guess is right 42.7% of the time and their tool 57.8%.
   4. Developers find the cause just as quickly in Langfuse.
 - **Fallback:** if the diagnosis works but nobody wants another tool, turn it into a plugin for Langfuse.
+- **Result of test 1, 2026-12-24: failed.** 0 of 10 projects lose text during indexing with default settings
+  ([method and results](../research/index-audit/README.md)). Building is paused until a new direction is agreed.
 
 ### 2. No queue between ingestion and ClickHouse
 
