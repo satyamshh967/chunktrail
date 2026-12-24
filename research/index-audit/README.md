@@ -77,15 +77,12 @@ Not counted in the 10:
 | Setup | Longest chunk (tokens) | Model limit | Lost |
 |---|---:|---:|---:|
 | satyamshh967/rag-pipeline, the known example | 757 | 256 | 60.8% |
-| Serviette with its first local model instead of the default | 571 | 256 | 49.6% |
-
-Serviette's setup wizard tells the user that this local model "reads the first 256 tokens of each chunk".
+| Serviette with its first local model (its setup wizard states this limit) | 571 | 256 | 49.6% |
 
 **The checker can find loss.** In one rag-pipeline chunk of 3,465 characters, replacing the last 1,980 left the vector
 identical. Replacing text near the start changed it. A second run in a separate install gave the same numbers.
 
-The known example was 67% in an earlier test. That test used whole pages with their reference lists. This one leaves
-them out, as the rules say.
+An earlier test gave 67% for the known example because it included the reference lists.
 
 ## What it means
 
@@ -102,15 +99,13 @@ them out, as the rules say.
   measured at every chunk size it creates, including larger ones it doesn't store.
 - Guaardvark's setting for source code is 8,000 tokens, above its model's limit. The rules cover prose, so this wasn't
   checked.
-- `nextcloud-mcp-server` was the closest call among the skipped projects. Counting it wouldn't change the result: its
-  chunks have at most 2,048 characters, and its suggested model reads 2,048 tokens.
 
 ## Run it
 
 ```bash
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
-python audit.py     # checks every setting against the source, measures, writes results.json
+python audit.py
 python -m pytest
 ```
 
