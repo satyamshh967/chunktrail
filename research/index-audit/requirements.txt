@@ -1,0 +1,10 @@
+# For `python audit.py --prove`, also: pip install sentence-transformers
+beautifulsoup4
+chonkie==1.0.10
+langchain-text-splitters==1.2.0
+llama-index-core==0.14.26
+pytest
+pytest-cov
+requests
+tiktoken==0.14.0
+tokenizers==0.22.2

@@ -1,0 +1,231 @@
+{
+  "texts": {
+    "Machine learning": {
+      "revision": 1392544201,
+      "words": 9045,
+      "sha256": "47aa414f275cbce200f3732f3136c945848a3ac00c4fcb240892c732e3c4e92d"
+    },
+    "Artificial intelligence": {
+      "revision": 1393026269,
+      "words": 13332,
+      "sha256": "98c73bae2dacba607ff632ecd0a7348cdd20769685144b4bc177edd388eb32fd"
+    },
+    "Deep learning": {
+      "revision": 1392845319,
+      "words": 8099,
+      "sha256": "9d6fb021531ead30ecfb0300b7f98c7577c38381a07557faaea6ca3b6d103d51"
+    }
+  },
+  "affected": 0,
+  "measured": 10,
+  "projects": [
+    {
+      "repo": "pathwaycom/serviette",
+      "label": "pathwaycom/serviette",
+      "model": "text-embedding-3-small",
+      "limit": 8192,
+      "chunks": 80,
+      "longest_chunk": 512,
+      "chunks_over_limit": 0,
+      "lost_share": 0.0,
+      "approximate": false,
+      "affected": false,
+      "evidence": [
+        "https://github.com/pathwaycom/serviette/blob/53c6382ba8587b232cd9f3be5f316141b136b700/serviette/config/schema.py#L465",
+        "https://github.com/pathwaycom/serviette/blob/53c6382ba8587b232cd9f3be5f316141b136b700/serviette/config/schema.py#L466",
+        "https://github.com/pathwaycom/serviette/blob/53c6382ba8587b232cd9f3be5f316141b136b700/serviette/server/embedder.py#L89"
+      ]
+    },
+    {
+      "repo": "HKUDS/LightRAG",
+      "label": "HKUDS/LightRAG",
+      "model": "text-embedding-3-large",
+      "limit": 8192,
+      "chunks": 37,
+      "longest_chunk": 1215,
+      "chunks_over_limit": 0,
+      "lost_share": 0.0,
+      "approximate": false,
+      "affected": false,
+      "evidence": [
+        "https://github.com/HKUDS/LightRAG/blob/b0ca8a0e2af907561d347cca3b789fed0900b97f/env.example#L1477",
+        "https://github.com/HKUDS/LightRAG/blob/b0ca8a0e2af907561d347cca3b789fed0900b97f/lightrag/lightrag.py#L1808",
+        "https://github.com/HKUDS/LightRAG/blob/b0ca8a0e2af907561d347cca3b789fed0900b97f/lightrag/lightrag.py#L1037"
+      ]
+    },
+    {
+      "repo": "khoj-ai/khoj",
+      "label": "khoj-ai/khoj",
+      "model": "gte-small",
+      "limit": 512,
+      "chunks": 148,
+      "longest_chunk": 377,
+      "chunks_over_limit": 0,
+      "lost_share": 0.0,
+      "approximate": false,
+      "affected": false,
+      "evidence": [
+        "https://github.com/khoj-ai/khoj/blob/df727c9994dabfe12139b5bbcb55bf05280306e9/src/khoj/database/models/__init__.py#L574",
+        "https://github.com/khoj-ai/khoj/blob/df727c9994dabfe12139b5bbcb55bf05280306e9/src/khoj/processor/content/plaintext/plaintext_to_entries.py#L33",
+        "https://github.com/khoj-ai/khoj/blob/df727c9994dabfe12139b5bbcb55bf05280306e9/src/khoj/processor/content/text_to_entries.py#L86"
+      ]
+    },
+    {
+      "repo": "microsoft/graphrag",
+      "label": "microsoft/graphrag",
+      "model": "text-embedding-3-large",
+      "limit": 8192,
+      "chunks": 37,
+      "longest_chunk": 1215,
+      "chunks_over_limit": 0,
+      "lost_share": 0.0,
+      "approximate": false,
+      "affected": false,
+      "evidence": [
+        "https://github.com/microsoft/graphrag/blob/9f837908c0cac04e3673f52db5f64800ac1cadb9/packages/graphrag/graphrag/config/defaults.py#L36",
+        "https://github.com/microsoft/graphrag/blob/9f837908c0cac04e3673f52db5f64800ac1cadb9/packages/graphrag/graphrag/config/defaults.py#L61",
+        "https://github.com/microsoft/graphrag/blob/9f837908c0cac04e3673f52db5f64800ac1cadb9/packages/graphrag/graphrag/config/defaults.py#L39"
+      ]
+    },
+    {
+      "repo": "onyx-dot-app/onyx",
+      "label": "onyx-dot-app/onyx",
+      "model": "granite-embedding-97m-multilingual-r2",
+      "limit": 544,
+      "chunks": 90,
+      "longest_chunk": 477,
+      "chunks_over_limit": 0,
+      "lost_share": 0.0,
+      "approximate": false,
+      "affected": false,
+      "evidence": [
+        "https://github.com/onyx-dot-app/onyx/blob/a56a4e754db3262f001bcbf34ea1066a4c1756f7/backend/shared_configs/configs.py#L47",
+        "https://github.com/onyx-dot-app/onyx/blob/a56a4e754db3262f001bcbf34ea1066a4c1756f7/backend/shared_configs/configs.py#L49",
+        "https://github.com/onyx-dot-app/onyx/blob/a56a4e754db3262f001bcbf34ea1066a4c1756f7/backend/model_server/encoders.py#L45"
+      ]
+    },
+    {
+      "repo": "OpenDCAI/DataMind",
+      "label": "OpenDCAI/DataMind",
+      "model": "text-embedding-3-small",
+      "limit": 8192,
+      "chunks": 604,
+      "longest_chunk": 128,
+      "chunks_over_limit": 0,
+      "lost_share": 0.0,
+      "approximate": false,
+      "affected": false,
+      "evidence": [
+        "https://github.com/OpenDCAI/DataMind/blob/36e189d69e207d57410803c93c6d0a950be68921/datamind/config.py#L85",
+        "https://github.com/OpenDCAI/DataMind/blob/36e189d69e207d57410803c93c6d0a950be68921/datamind/config.py#L103"
+      ]
+    },
+    {
+      "repo": "FengZhenfei/carrel",
+      "label": "FengZhenfei/carrel",
+      "model": "qwen3-embedding-0.6b",
+      "limit": 32768,
+      "chunks": 121,
+      "longest_chunk": 443,
+      "chunks_over_limit": 0,
+      "lost_share": 0.0,
+      "approximate": false,
+      "affected": false,
+      "evidence": [
+        "https://github.com/FengZhenfei/carrel/blob/eb2a12cdf656a4e5dec9fed4c735036f2755ea14/app/kb_pipeline/config.py#L170",
+        "https://github.com/FengZhenfei/carrel/blob/eb2a12cdf656a4e5dec9fed4c735036f2755ea14/app/kb_pipeline/discovery.py#L55",
+        "https://github.com/FengZhenfei/carrel/blob/eb2a12cdf656a4e5dec9fed4c735036f2755ea14/app/kb_pipeline/utils.py#L152"
+      ]
+    },
+    {
+      "repo": "guaardvark/guaardvark",
+      "label": "guaardvark/guaardvark",
+      "model": "nomic-embed-text (Ollama)",
+      "limit": 2048,
+      "chunks": 463,
+      "longest_chunk": 1044,
+      "chunks_over_limit": 0,
+      "lost_share": 0.0,
+      "approximate": false,
+      "affected": false,
+      "evidence": [
+        "https://github.com/guaardvark/guaardvark/blob/d97392b5422eae2a38211b0c40b09475cdf17ce5/start.sh#L2808",
+        "https://github.com/guaardvark/guaardvark/blob/d97392b5422eae2a38211b0c40b09475cdf17ce5/backend/utils/enhanced_rag_chunking.py#L198",
+        "https://github.com/guaardvark/guaardvark/blob/d97392b5422eae2a38211b0c40b09475cdf17ce5/backend/utils/enhanced_rag_chunking.py#L370"
+      ]
+    },
+    {
+      "repo": "lhh737/LangChain-ReAct-Agent",
+      "label": "lhh737/LangChain-ReAct-Agent",
+      "model": "text-embedding-v4",
+      "limit": 8192,
+      "chunks": 1692,
+      "longest_chunk": 65,
+      "chunks_over_limit": 0,
+      "lost_share": 0.0,
+      "approximate": true,
+      "affected": false,
+      "evidence": [
+        "https://github.com/lhh737/LangChain-ReAct-Agent/blob/301b0c3de7a1b14059b07d2b4015c76846539954/config/rag.yml#L2",
+        "https://github.com/lhh737/LangChain-ReAct-Agent/blob/301b0c3de7a1b14059b07d2b4015c76846539954/config/chroma.yml#L8"
+      ]
+    },
+    {
+      "repo": "JEen-wang/Adaptive-rag",
+      "label": "JEen-wang/Adaptive-rag",
+      "model": "bge-small-zh-v1.5",
+      "limit": 512,
+      "chunks": 506,
+      "longest_chunk": 179,
+      "chunks_over_limit": 0,
+      "lost_share": 0.0,
+      "approximate": false,
+      "affected": false,
+      "evidence": [
+        "https://github.com/JEen-wang/Adaptive-rag/blob/2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8/.env.example#L23",
+        "https://github.com/JEen-wang/Adaptive-rag/blob/2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8/app/retrieval/chunking.py#L14"
+      ]
+    }
+  ],
+  "not_counted": [
+    {
+      "repo": "satyamshh967/rag-pipeline",
+      "label": "satyamshh967/rag-pipeline",
+      "model": "all-MiniLM-L6-v2",
+      "limit": 256,
+      "chunks": 68,
+      "longest_chunk": 757,
+      "chunks_over_limit": 68,
+      "lost_share": 0.6083,
+      "approximate": false,
+      "affected": true,
+      "evidence": [
+        "https://github.com/satyamshh967/rag-pipeline/blob/9d46c23a55501cdcc5ccdf57a1cc114dac024544/app/chunking.py#L6",
+        "https://github.com/satyamshh967/rag-pipeline/blob/9d46c23a55501cdcc5ccdf57a1cc114dac024544/app/config.py#L14"
+      ]
+    },
+    {
+      "repo": "pathwaycom/serviette",
+      "label": "pathwaycom/serviette (local model)",
+      "model": "all-MiniLM-L6-v2",
+      "limit": 256,
+      "chunks": 80,
+      "longest_chunk": 571,
+      "chunks_over_limit": 77,
+      "lost_share": 0.4959,
+      "approximate": false,
+      "affected": true,
+      "evidence": [
+        "https://github.com/pathwaycom/serviette/blob/53c6382ba8587b232cd9f3be5f316141b136b700/serviette/server/embedder.py#L169",
+        "https://github.com/pathwaycom/serviette/blob/53c6382ba8587b232cd9f3be5f316141b136b700/serviette/config/schema.py#L466",
+        "https://github.com/pathwaycom/serviette/blob/53c6382ba8587b232cd9f3be5f316141b136b700/serviette/wizard.py#L90"
+      ]
+    }
+  ],
+  "proof": {
+    "characters_in_chunk": 3465,
+    "characters_replaced": 1980,
+    "vector_identical_when_text_past_limit_changes": true,
+    "vector_identical_when_early_text_changes": false
+  }
+}

@@ -1,0 +1,607 @@
+{
+ "listed_at": "2026-12-24T10:23:22Z",
+ "query": "topic:rag language:python archived:false fork:false pushed:>2026-06-24",
+ "texts": {
+  "Machine learning": 1392544201,
+  "Artificial intelligence": 1393026269,
+  "Deep learning": 1392845319
+ },
+ "models": {
+  "text-embedding-3-small": {
+   "limit": 8192,
+   "tokenizer": "tiktoken:cl100k_base",
+   "source": "https://developers.openai.com/api/reference/resources/embeddings.md"
+  },
+  "text-embedding-3-large": {
+   "limit": 8192,
+   "tokenizer": "tiktoken:cl100k_base",
+   "source": "https://developers.openai.com/api/reference/resources/embeddings.md"
+  },
+  "gte-small": {
+   "limit": 512,
+   "tokenizer": "thenlper/gte-small",
+   "source": "https://huggingface.co/thenlper/gte-small/blob/main/sentence_bert_config.json"
+  },
+  "granite-embedding-97m-multilingual-r2": {
+   "limit": 544,
+   "tokenizer": "ibm-granite/granite-embedding-97m-multilingual-r2",
+   "source": "https://github.com/onyx-dot-app/onyx/blob/a56a4e754db3262f001bcbf34ea1066a4c1756f7/backend/model_server/encoders.py",
+   "note": "The model allows 32,768. Onyx itself sets 512 + 32."
+  },
+  "qwen3-embedding-0.6b": {
+   "limit": 32768,
+   "tokenizer": "Qwen/Qwen3-Embedding-0.6B",
+   "source": "https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/blob/main/config.json"
+  },
+  "nomic-embed-text (Ollama)": {
+   "limit": 2048,
+   "tokenizer": "nomic-ai/nomic-embed-text-v1.5",
+   "source": "https://ollama.com/library/nomic-embed-text"
+  },
+  "text-embedding-v4": {
+   "limit": 8192,
+   "tokenizer": "Qwen/Qwen3-Embedding-0.6B",
+   "approximate": true,
+   "source": "https://www.alibabacloud.com/help/en/model-studio/embedding",
+   "note": "The tokenizer isn't public. Counted with Qwen3-Embedding's."
+  },
+  "bge-small-zh-v1.5": {
+   "limit": 512,
+   "tokenizer": "BAAI/bge-small-zh-v1.5",
+   "source": "https://huggingface.co/BAAI/bge-small-zh-v1.5/blob/main/sentence_bert_config.json"
+  },
+  "all-MiniLM-L6-v2": {
+   "limit": 256,
+   "tokenizer": "sentence-transformers/all-MiniLM-L6-v2",
+   "source": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/blob/main/sentence_bert_config.json"
+  }
+ },
+ "projects": [
+  {
+   "band": "large",
+   "rank": 11,
+   "repo": "pathwaycom/serviette",
+   "commit": "53c6382ba8587b232cd9f3be5f316141b136b700",
+   "model": "text-embedding-3-small",
+   "splitter": "punctuated_tokens",
+   "settings": {
+    "size": 512,
+    "encoding": "cl100k_base"
+   },
+   "evidence": [
+    [
+     "serviette/config/schema.py",
+     "type: str = \"token_count\""
+    ],
+    [
+     "serviette/config/schema.py",
+     "chunk_size: int = 512"
+    ],
+    [
+     "serviette/server/embedder.py",
+     "config.model or \"text-embedding-3-small\""
+    ]
+   ]
+  },
+  {
+   "band": "large",
+   "rank": 15,
+   "repo": "HKUDS/LightRAG",
+   "commit": "b0ca8a0e2af907561d347cca3b789fed0900b97f",
+   "model": "text-embedding-3-large",
+   "splitter": "tokens",
+   "settings": {
+    "size": 1200,
+    "overlap": 100,
+    "encoding": "o200k_base"
+   },
+   "evidence": [
+    [
+     "env.example",
+     "EMBEDDING_MODEL=text-embedding-3-large"
+    ],
+    [
+     "lightrag/lightrag.py",
+     "_chunk_env_int(\"CHUNK_SIZE\", 1200)"
+    ],
+    [
+     "lightrag/lightrag.py",
+     "tiktoken_model_name: str = field(default=\"gpt-4o-mini\")"
+    ]
+   ]
+  },
+  {
+   "band": "large",
+   "rank": 17,
+   "repo": "khoj-ai/khoj",
+   "commit": "df727c9994dabfe12139b5bbcb55bf05280306e9",
+   "model": "gte-small",
+   "splitter": "recursive",
+   "settings": {
+    "size": 256,
+    "overlap": 0,
+    "count": "words",
+    "separators": [
+     "\n\n",
+     "\n",
+     "!",
+     "?",
+     ".",
+     " ",
+     "\t",
+     ""
+    ]
+   },
+   "evidence": [
+    [
+     "src/khoj/database/models/__init__.py",
+     "default=\"thenlper/gte-small\""
+    ],
+    [
+     "src/khoj/processor/content/plaintext/plaintext_to_entries.py",
+     "max_tokens=256"
+    ],
+    [
+     "src/khoj/processor/content/text_to_entries.py",
+     "length_function=lambda chunk: len(TextToEntries.tokenizer(chunk))"
+    ]
+   ],
+   "prefix": "artificial_intelligence.txt\n"
+  },
+  {
+   "band": "large",
+   "rank": 18,
+   "repo": "microsoft/graphrag",
+   "commit": "9f837908c0cac04e3673f52db5f64800ac1cadb9",
+   "model": "text-embedding-3-large",
+   "splitter": "tokens",
+   "settings": {
+    "size": 1200,
+    "overlap": 100,
+    "encoding": "o200k_base"
+   },
+   "evidence": [
+    [
+     "packages/graphrag/graphrag/config/defaults.py",
+     "DEFAULT_EMBEDDING_MODEL = \"text-embedding-3-large\""
+    ],
+    [
+     "packages/graphrag/graphrag/config/defaults.py",
+     "size: int = 1200"
+    ],
+    [
+     "packages/graphrag/graphrag/config/defaults.py",
+     "ENCODING_MODEL = \"o200k_base\""
+    ]
+   ]
+  },
+  {
+   "band": "large",
+   "rank": 19,
+   "repo": "onyx-dot-app/onyx",
+   "commit": "a56a4e754db3262f001bcbf34ea1066a4c1756f7",
+   "model": "granite-embedding-97m-multilingual-r2",
+   "splitter": "sentences",
+   "settings": {
+    "size": 512,
+    "model": "ibm-granite/granite-embedding-97m-multilingual-r2"
+   },
+   "evidence": [
+    [
+     "backend/shared_configs/configs.py",
+     "DEFAULT_DOCUMENT_ENCODER_MODEL = \"ibm-granite/granite-embedding-97m-multilingual-r2\""
+    ],
+    [
+     "backend/shared_configs/configs.py",
+     "DOC_EMBEDDING_CONTEXT_SIZE = 512"
+    ],
+    [
+     "backend/model_server/encoders.py",
+     "REGISTRY_MODEL_PREFIX_HEADROOM_TOKENS = 32"
+    ]
+   ],
+   "prefix": "Artificial intelligence\n\r\n"
+  },
+  {
+   "band": "small",
+   "rank": 7,
+   "repo": "OpenDCAI/DataMind",
+   "commit": "36e189d69e207d57410803c93c6d0a950be68921",
+   "model": "text-embedding-3-small",
+   "splitter": "paragraphs",
+   "settings": {
+    "size": 512,
+    "overlap": 64
+   },
+   "evidence": [
+    [
+     "datamind/config.py",
+     "model: str = \"text-embedding-3-small\""
+    ],
+    [
+     "datamind/config.py",
+     "chunk_size: int = 512"
+    ]
+   ]
+  },
+  {
+   "band": "small",
+   "rank": 12,
+   "repo": "FengZhenfei/carrel",
+   "commit": "eb2a12cdf656a4e5dec9fed4c735036f2755ea14",
+   "model": "qwen3-embedding-0.6b",
+   "splitter": "tokens",
+   "settings": {
+    "size": 400,
+    "overlap": 80,
+    "encoding": "o200k_base"
+   },
+   "evidence": [
+    [
+     "app/kb_pipeline/config.py",
+     "os.getenv(\"EMBEDDING_MODEL_ID\", \"qwen3-embedding-0.6b\")"
+    ],
+    [
+     "app/kb_pipeline/discovery.py",
+     "\"max_tokens\": 400"
+    ],
+    [
+     "app/kb_pipeline/utils.py",
+     "encoding_model: str = \"o200k_base\""
+    ]
+   ]
+  },
+  {
+   "band": "small",
+   "rank": 13,
+   "repo": "guaardvark/guaardvark",
+   "commit": "d97392b5422eae2a38211b0c40b09475cdf17ce5",
+   "model": "nomic-embed-text (Ollama)",
+   "splitter": "hierarchy",
+   "settings": {
+    "sizes": [
+     1000,
+     500,
+     250
+    ],
+    "overlap": 62
+   },
+   "evidence": [
+    [
+     "start.sh",
+     "BOOT_EMBED_MODEL=\"${GUAARDVARK_EMBEDDING_MODEL:-nomic-embed-text}\""
+    ],
+    [
+     "backend/utils/enhanced_rag_chunking.py",
+     "max_chunk_size: int = 1000"
+    ],
+    [
+     "backend/utils/enhanced_rag_chunking.py",
+     "chunk_sizes=[strategy.max_chunk_size, strategy.max_chunk_size // 2, strategy.max_chunk_size // 4]"
+    ]
+   ]
+  },
+  {
+   "band": "small",
+   "rank": 17,
+   "repo": "lhh737/LangChain-ReAct-Agent",
+   "commit": "301b0c3de7a1b14059b07d2b4015c76846539954",
+   "model": "text-embedding-v4",
+   "splitter": "recursive",
+   "settings": {
+    "size": 200,
+    "overlap": 20,
+    "separators": [
+     "\n\n",
+     "。",
+     ".",
+     "?",
+     "？",
+     "!",
+     " ",
+     ""
+    ]
+   },
+   "evidence": [
+    [
+     "config/rag.yml",
+     "embedding_model_name: text-embedding-v4"
+    ],
+    [
+     "config/chroma.yml",
+     "chunk_size : 200"
+    ]
+   ]
+  },
+  {
+   "band": "small",
+   "rank": 22,
+   "repo": "JEen-wang/Adaptive-rag",
+   "commit": "2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8",
+   "model": "bge-small-zh-v1.5",
+   "splitter": "markdown_windows",
+   "settings": {
+    "size": 500,
+    "overlap": 60
+   },
+   "evidence": [
+    [
+     ".env.example",
+     "LOCAL_EMBEDDING_MODEL=BAAI/bge-small-zh-v1.5"
+    ],
+    [
+     "app/retrieval/chunking.py",
+     "MAX_CHUNK_CHARS = 500"
+    ]
+   ]
+  }
+ ],
+ "not_counted": [
+  {
+   "repo": "satyamshh967/rag-pipeline",
+   "why": "Known example, to show the checker finds loss when it exists.",
+   "commit": "9d46c23a55501cdcc5ccdf57a1cc114dac024544",
+   "model": "all-MiniLM-L6-v2",
+   "splitter": "words",
+   "settings": {
+    "size": 500,
+    "overlap": 50
+   },
+   "evidence": [
+    [
+     "app/chunking.py",
+     "chunk_size: int = 500"
+    ],
+    [
+     "app/config.py",
+     "all-MiniLM-L6-v2"
+    ]
+   ]
+  },
+  {
+   "repo": "pathwaycom/serviette",
+   "label": "pathwaycom/serviette (local model)",
+   "why": "Not the default. The setup wizard's first local model, with the default chunk size.",
+   "commit": "53c6382ba8587b232cd9f3be5f316141b136b700",
+   "model": "all-MiniLM-L6-v2",
+   "splitter": "punctuated_tokens",
+   "settings": {
+    "size": 512,
+    "encoding": "cl100k_base"
+   },
+   "evidence": [
+    [
+     "serviette/server/embedder.py",
+     "_DEFAULT_MODEL = \"sentence-transformers/all-MiniLM-L6-v2\""
+    ],
+    [
+     "serviette/config/schema.py",
+     "chunk_size: int = 512"
+    ],
+    [
+     "serviette/wizard.py",
+     "reads the first 256 tokens of each chunk"
+    ]
+   ]
+  }
+ ],
+ "skipped": [
+  {
+   "band": "large",
+   "rank": 1,
+   "repo": "Graphify-Labs/graphify",
+   "rule": 2,
+   "reason": "Builds a graph. No embedding model."
+  },
+  {
+   "band": "large",
+   "rank": 2,
+   "repo": "langchain-ai/langchain",
+   "rule": 1,
+   "reason": "Library."
+  },
+  {
+   "band": "large",
+   "rank": 3,
+   "repo": "Shubhamsaboo/awesome-llm-apps",
+   "rule": 1,
+   "reason": "Collection of separate examples."
+  },
+  {
+   "band": "large",
+   "rank": 4,
+   "repo": "PaddlePaddle/PaddleOCR",
+   "rule": 1,
+   "reason": "Reads text from images. Doesn't index it."
+  },
+  {
+   "band": "large",
+   "rank": 5,
+   "repo": "datawhalechina/hello-agents",
+   "rule": 1,
+   "reason": "Course."
+  },
+  {
+   "band": "large",
+   "rank": 6,
+   "repo": "unclecode/crawl4ai",
+   "rule": 1,
+   "reason": "Web crawler library."
+  },
+  {
+   "band": "large",
+   "rank": 7,
+   "repo": "headroomlabs-ai/headroom",
+   "rule": 1,
+   "reason": "Compresses prompts and stores memories. Doesn't index documents."
+  },
+  {
+   "band": "large",
+   "rank": 8,
+   "repo": "mem0ai/mem0",
+   "rule": 1,
+   "reason": "Library for storing short memories."
+  },
+  {
+   "band": "large",
+   "rank": 9,
+   "repo": "HKUDS/DeepTutor",
+   "rule": 2,
+   "reason": "No default model. It stops until the user chooses one."
+  },
+  {
+   "band": "large",
+   "rank": 10,
+   "repo": "bojieli/ai-agent-book",
+   "rule": 1,
+   "reason": "Book."
+  },
+  {
+   "band": "large",
+   "rank": 12,
+   "repo": "run-llama/llama_index",
+   "rule": 1,
+   "reason": "Library."
+  },
+  {
+   "band": "large",
+   "rank": 13,
+   "repo": "langchain-ai/langgraph",
+   "rule": 1,
+   "reason": "Library."
+  },
+  {
+   "band": "large",
+   "rank": 14,
+   "repo": "VectifyAI/PageIndex",
+   "rule": 2,
+   "reason": "Works without embeddings."
+  },
+  {
+   "band": "large",
+   "rank": 16,
+   "repo": "virgiliojr94/book-to-skill",
+   "rule": 2,
+   "reason": "No embedding model."
+  },
+  {
+   "band": "small",
+   "rank": 1,
+   "repo": "TeleAI-UAGI/telemem",
+   "rule": 1,
+   "reason": "Library for storing short memories."
+  },
+  {
+   "band": "small",
+   "rank": 2,
+   "repo": "Sallyn0225/eidolon-sc",
+   "rule": 1,
+   "reason": "Character chat over its own story data. Doesn't index the user's documents."
+  },
+  {
+   "band": "small",
+   "rank": 3,
+   "repo": "taylorsatula/mira",
+   "rule": 1,
+   "reason": "Assistant that stores memories. Doesn't index documents."
+  },
+  {
+   "band": "small",
+   "rank": 4,
+   "repo": "paulpierre/markdown-crawler",
+   "rule": 2,
+   "reason": "Web crawler. No embedding model."
+  },
+  {
+   "band": "small",
+   "rank": 5,
+   "repo": "AmeNetwork/aser",
+   "rule": 1,
+   "reason": "Library. The user writes code to index files."
+  },
+  {
+   "band": "small",
+   "rank": 6,
+   "repo": "pinecone-io/python-sdk",
+   "rule": 1,
+   "reason": "Library."
+  },
+  {
+   "band": "small",
+   "rank": 8,
+   "repo": "Beever-AI/beever-atlas",
+   "rule": 3,
+   "reason": "Stores facts taken from chat messages. No chunk size."
+  },
+  {
+   "band": "small",
+   "rank": 9,
+   "repo": "cbcoutinho/nextcloud-mcp-server",
+   "rule": 2,
+   "reason": "Search is off by default, and without a chosen provider it uses a test stand-in, not a model."
+  },
+  {
+   "band": "small",
+   "rank": 10,
+   "repo": "Lyellr88/marm-memory",
+   "rule": 1,
+   "reason": "Stores memories. Doesn't index documents for search."
+  },
+  {
+   "band": "small",
+   "rank": 11,
+   "repo": "ekimetrics/adaptive-chunking",
+   "rule": 1,
+   "reason": "Library that goes with a paper."
+  },
+  {
+   "band": "small",
+   "rank": 14,
+   "repo": "vectara/open-rag-eval",
+   "rule": 1,
+   "reason": "Benchmark tool."
+  },
+  {
+   "band": "small",
+   "rank": 15,
+   "repo": "kimtth/azure-openai-llm-notes",
+   "rule": 1,
+   "reason": "List of links."
+  },
+  {
+   "band": "small",
+   "rank": 16,
+   "repo": "unitagain/WenShape",
+   "rule": 2,
+   "reason": "No default embedding model."
+  },
+  {
+   "band": "small",
+   "rank": 18,
+   "repo": "aa0101181514/tw-legal-rag",
+   "rule": 1,
+   "reason": "Client for a hosted service."
+  },
+  {
+   "band": "small",
+   "rank": 19,
+   "repo": "ombharatiya/AI-Engineer-Interview-Questions",
+   "rule": 1,
+   "reason": "List of questions."
+  },
+  {
+   "band": "small",
+   "rank": 20,
+   "repo": "buildingjoshbetter/TrueMemory",
+   "rule": 1,
+   "reason": "Stores memories. Doesn't index documents."
+  },
+  {
+   "band": "small",
+   "rank": 21,
+   "repo": "CyberSunil/LLMVault",
+   "rule": 1,
+   "reason": "Security training exercises."
+  }
+ ]
+}
