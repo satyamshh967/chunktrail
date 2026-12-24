@@ -48,12 +48,31 @@ The "at 100x" parts are reasoning, not measurements. Nothing has been load teste
 
 ### 5. Sort spans by project, hour, trace, span
 
-- **Choice:** `ORDER BY (project_id, toStartOfHour(start_time), trace_id, span_id)`.
-- **Alternatives:** project and trace first, which opens one trace faster but makes "last 24 hours" scan everything.
-- **Why:** lists, filters and cost charts all ask for one project over a time range. Opening a trace by ID uses an extra
-  index. ClickHouse can't change this order later without copying the table.
-- **At 100x:** opening an old trace by ID would check the index in every day of data. We would add a small table that
-  maps a trace ID to its time.
+- **Choice:** `ORDER BY (project_id, toStartOfHour(start_time), trace_id, span_id)`, plus an index on trace ID.
+- **Alternatives:** project and trace first.
+- **Why:** lists, filters and cost charts all ask for one project over a time range. ClickHouse can't change this order
+  later without copying the table.
+- **Measured** with 10 million made-up spans over 30 days, 9 million of them in one project. All queries use `FINAL`.
+  Median of 5 runs:
+
+  | Query | Current order | Trace first |
+  |---|---|---|
+  | A. Cost, last 24 hours | 9.6 ms, 0.38M rows read | 199.8 ms, 10.8M rows read |
+  | B. One trace by ID | 6.7 ms, 0.20M rows | 5.3 ms, 0.02M rows |
+  | B. Same, without the trace index | 145.0 ms, 8.9M rows | 18.7 ms, 0.25M rows |
+  | B. Same, when the hour is known | 3.6 ms, 0.01M rows | 5.0 ms, 0.02M rows |
+  | C. One user's errors, 30 days | 94.8 ms, 10.0M rows | 203.9 ms, 10.8M rows |
+
+  Setup: ClickHouse 26.3.84.3 in Docker on WSL2, i9-14900HX, limited to 8 CPUs and 4 GB. Data was fully merged and
+  prompts were tiny, so real traces will be slower to open.
+- **The margin is smaller than it looks.** `FINAL` skips daily partition pruning when the time is not in the sort order,
+  which is why "trace first" read everything for query A. With `do_not_merge_across_partitions_select_final=1` it read
+  only the days it needed: 100,000 rows against 83,616 for the current order, in a 2 million span test. That setting is
+  safe for us because a span's start time never changes.
+- **Why we still keep the current order:** it is fast without depending on a setting someone can forget, and it can
+  narrow to an hour where the other order can only narrow to a day.
+- **At 100x:** query C hurts first, because it reads the whole time range. Opening a trace would check the index in every
+  day of data. A small table that maps a trace ID to its time would fix that, but at 6.7 ms we don't need it yet.
 
 ### 6. Calculate cost on arrival
 
